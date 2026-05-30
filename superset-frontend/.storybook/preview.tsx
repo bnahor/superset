@@ -23,7 +23,8 @@ import thunk from 'redux-thunk';
 import { Provider } from 'react-redux';
 import reducerIndex from 'spec/helpers/reducerIndex';
 import { Global } from '@emotion/react';
-import { App, Layout, Space, Content } from 'antd';
+import { App, Layout } from 'antd';
+import type { Decorator } from '@storybook/react';
 
 import 'src/theme.ts';
 import './storybook.css';
@@ -85,7 +86,7 @@ export const globalTypes = {
   },
 };
 
-const themeDecorator = (Story, context) => {
+const themeDecorator: Decorator = (Story, context) => {
   const themeKey = context.globals.theme || 'superset';
   themeObject.setConfig(exampleThemes[themeKey]);
 
@@ -108,7 +109,7 @@ const themeDecorator = (Story, context) => {
   );
 };
 
-const providerDecorator = Story => (
+const providerDecorator: Decorator = Story => (
   <Provider store={store}>
     <Story />
   </Provider>
