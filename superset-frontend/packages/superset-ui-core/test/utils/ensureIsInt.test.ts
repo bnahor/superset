@@ -24,8 +24,25 @@ describe('ensureIsInt', () => {
     expect(ensureIsInt('abc', 1)).toEqual(1);
     expect(ensureIsInt(undefined)).toEqual(NaN);
     expect(ensureIsInt('abc')).toEqual(NaN);
-    expect(ensureIsInt('12.5')).toEqual(12);
+    expect(ensureIsInt('12.5')).toEqual(NaN);
     expect(ensureIsInt(12)).toEqual(12);
     expect(ensureIsInt(12, 0)).toEqual(12);
+  });
+
+  test('rejects non-integer strings and returns default', () => {
+    expect(ensureIsInt('12abc', -1)).toEqual(-1);
+    expect(ensureIsInt('10px', -1)).toEqual(-1);
+    expect(ensureIsInt('3.7', -1)).toEqual(-1);
+  });
+
+  test('accepts clean integer strings and whitespace-padded integers', () => {
+    expect(ensureIsInt('42', -1)).toEqual(42);
+    expect(ensureIsInt('  7  ', -1)).toEqual(7);
+  });
+
+  test('preserves existing behavior for non-string inputs', () => {
+    expect(ensureIsInt(42, -1)).toEqual(42);
+    expect(ensureIsInt(undefined, -1)).toEqual(-1);
+    expect(ensureIsInt('', -1)).toEqual(-1);
   });
 });
