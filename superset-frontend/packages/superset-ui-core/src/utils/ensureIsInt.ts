@@ -21,7 +21,14 @@ export default function ensureIsInt<T>(
   value: T,
   defaultValue?: number,
 ): number {
-  const val = parseInt(String(value), 10);
   const defaultOrNaN = defaultValue === undefined ? NaN : defaultValue;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!/^[+-]?\d+$/.test(trimmed)) {
+      return defaultOrNaN;
+    }
+    return parseInt(trimmed, 10);
+  }
+  const val = parseInt(String(value), 10);
   return Number.isNaN(val) ? defaultOrNaN : val;
 }
